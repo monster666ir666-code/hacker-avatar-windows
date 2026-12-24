@@ -24,20 +24,8 @@
     "win": {
       "icon": "build/icon.ico",
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64",
-            "ia32"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64",
-            "ia32"
-          ]
-        }
+        "nsis",
+        "portable"
       ]
     },
     "portable": {
@@ -72,7 +60,7 @@
     "dist:win": "electron-builder --win nsis portable",
     "lint": "node scripts/check-syntax.js",
     "pack:win": "electron-builder --win --dir",
-    "release:win": "electron-builder --win nsis portable --publish never",
+    "release:win": "electron-builder --win nsis portable --x64 --publish never && electron-builder --win nsis portable --ia32 --publish never",
     "start": "electron .",
     "test": "node --test",
     "prepare-assets": "node scripts/prepare-assets.js",
