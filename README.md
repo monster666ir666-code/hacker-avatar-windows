@@ -53,6 +53,8 @@ It starts as **hacker**, Monster's mysterious masked scholar — but everything 
 2. Download `Hacker-Avatar-1.0.2-win7-x64-Setup.exe` for 64-bit Windows or `Hacker-Avatar-1.0.2-win7-ia32-Setup.exe` for 32-bit Windows 7/8. Portable builds are also available if you prefer no installation.
 3. Run it — hacker appears at the bottom-right of your desktop.
 
+> Free code signing provided by SignPath.io, certificate by SignPath Foundation (application submitted; signing will be enabled after approval).
+>
 > Windows SmartScreen may warn about unsigned open-source apps. Choose **More info → Run anyway** only if you downloaded the file from this repository's Releases.
 
 ## 🎛️ Controls
