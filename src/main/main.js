@@ -461,9 +461,8 @@ function registerIpc() {
   });
 }
 
-// Older Intel GPUs (for example ProBook 4540s / HD 4000) can paint
-// transparent Electron windows as fully invisible. Software rendering is
-// more than fast enough for this avatar and is reliable on Windows 7-11.
+// Software rendering keeps transparent windows reliable across a wide
+// range of Windows graphics hardware and drivers.
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-gpu-compositing');

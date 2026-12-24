@@ -25,7 +25,7 @@
 
 **Hacker Avatar** turns an avatar into a living Windows desktop companion. It floats transparently above your work, breathes and changes mood, speaks in a bubble, remembers where you left it, and can chat with you.
 
-It starts as **hacker**, Monster's mysterious masked scholar — but everything is yours to personalize.
+It starts as **hacker**, a mysterious masked scholar — and every detail is yours to personalize.
 
 ## 🚀 Features
 
@@ -150,7 +150,7 @@ Ideas and pull requests are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Monster
+[MIT](LICENSE)
 
 
 ## Code signing

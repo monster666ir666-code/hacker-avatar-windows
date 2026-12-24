@@ -1,6 +1,6 @@
 # Code signing policy
 
-Hacker Avatar is an open-source Windows desktop companion maintained by Monster.
+Hacker Avatar is an open-source Windows desktop companion maintained by the project contributors.
 Release binaries are built from this repository by GitHub Actions.
 
 Free code signing provided by SignPath.io, certificate by SignPath Foundation
