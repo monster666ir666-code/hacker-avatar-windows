@@ -2,7 +2,7 @@
 
 # 🧙 Hacker Avatar for Windows
 
-### A floating, animated companion that lives on your desktop
+### Windows desktop pet & floating avatar companion — آواتار شناور و همدم دسکتاپ ویندوز
 
 ![Hacker Avatar preview](docs/preview.svg)
 
@@ -11,7 +11,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Persian + English · Fully customizable · Offline chat · Optional AI**
+**Windows 7/8/10/11 desktop pet · virtual companion · animated avatar widget · Persian + English · customizable · offline chat · optional AI**
+
+همدم مجازی فارسی و انگلیسی برای دسکتاپ ویندوز؛ آواتار متحرک، قابل شخصی‌سازی، چت آفلاین و هوش مصنوعی اختیاری.
 
 ⭐ If this little masked scholar makes your desktop feel alive, give the project a star!
 
@@ -152,3 +154,8 @@ Ideas and pull requests are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.
 ## Code signing
 
 See the [code signing policy](CODE_SIGNING.md).
+
+
+## 🔎 Keywords
+
+windows desktop pet, desktop companion, floating avatar, animated avatar, virtual assistant, desktop widget, Electron app, Windows 7 app, Windows 10 desktop pet, Persian desktop companion, customizable avatar, AI companion, آواتار دسکتاپ، همدم مجازی، دستیار دسکتاپ ویندوز.

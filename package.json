@@ -32,7 +32,7 @@
       "artifactName": "Hacker-Avatar-${version}-win7-${arch}-Portable.${ext}"
     }
   },
-  "description": "A floating, animated avatar companion for the Windows desktop.",
+  "description": "Windows desktop pet and floating animated avatar companion for Windows 7 to 11, with Persian and English chat and deep customization.",
   "devDependencies": {
     "electron": "22.3.27",
     "electron-builder": "23.6.0"
@@ -43,11 +43,18 @@
   "homepage": "https://github.com/monster666ir666-code/hacker-avatar-windows",
   "keywords": [
     "windows",
+    "desktop-pet",
     "desktop-companion",
-    "avatar",
+    "floating-avatar",
+    "animated-avatar",
+    "virtual-assistant",
+    "desktop-widget",
     "electron",
-    "widget",
-    "overlay"
+    "windows-7",
+    "windows-10",
+    "persian",
+    "ai-companion",
+    "customizable"
   ],
   "license": "MIT",
   "main": "src/main/main.js",
