@@ -34,7 +34,7 @@
   },
   "description": "Windows desktop pet and floating animated avatar companion for Windows 7 to 11, with Persian and English chat and deep customization.",
   "devDependencies": {
-    "electron": "22.3.27",
+    "electron": "45.8.2",
     "electron-builder": "23.6.0"
   },
   "engines": {
