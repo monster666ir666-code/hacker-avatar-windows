@@ -1,0 +1,85 @@
+{
+  "author": "Monster",
+  "build": {
+    "appId": "com.monster.hackeravatar",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "Hacker Avatar",
+      "artifactName": "Hacker-Avatar-${version}-win7-${arch}-Setup.${ext}"
+    },
+    "productName": "Hacker Avatar",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Hacker-Avatar-${version}-win7-${arch}-Portable.${ext}"
+    }
+  },
+  "description": "A floating, animated avatar companion for the Windows desktop.",
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "23.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/monster666ir666-code/hacker-avatar-windows",
+  "keywords": [
+    "windows",
+    "desktop-companion",
+    "avatar",
+    "electron",
+    "widget",
+    "overlay"
+  ],
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "name": "hacker-avatar-windows",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/monster666ir666-code/hacker-avatar-windows.git"
+  },
+  "scripts": {
+    "dist:win": "electron-builder --win nsis portable",
+    "lint": "node scripts/check-syntax.js",
+    "pack:win": "electron-builder --win --dir",
+    "release:win": "electron-builder --win nsis portable --publish never",
+    "start": "electron .",
+    "test": "node --test",
+    "prepare-assets": "node scripts/prepare-assets.js",
+    "prestart": "npm run prepare-assets",
+    "prepack:win": "npm run prepare-assets",
+    "predist:win": "npm run prepare-assets",
+    "prerelease:win": "npm run prepare-assets"
+  },
+  "version": "1.0.0"
+}

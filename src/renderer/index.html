@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self'; script-src 'self'">
+  <title>Hacker Avatar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="theme-abyss state-idle">
+    <section class="stage" id="stage" aria-label="Avatar">
+      <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+      <div id="glow" class="glow" aria-hidden="true"></div>
+      <img id="avatar" class="avatar" src="../../assets/avatar.png" alt="Hacker avatar" draggable="false">
+      <div class="identity" id="identity">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="displayName">hacker</span>
+        <span id="stateLabel" class="state-label">آرام</span>
+      </div>
+      <nav class="quick-actions" aria-label="Quick actions">
+        <button id="chatButton" type="button" title="گفت‌وگو">💬</button>
+        <button id="customizeButton" type="button" title="شخصی‌سازی">✦</button>
+        <button id="speakButton" type="button" title="یه جمله بگو">◐</button>
+        <button id="hideButton" type="button" title="پنهان‌کردن">−</button>
+      </nav>
+      <div id="dropHint" class="drop-hint">تصویر را رها کن تا آواتار شود</div>
+    </section>
+
+    <section id="panel" class="panel" hidden>
+      <header class="panel-header">
+        <div class="tabs" role="tablist">
+          <button id="tabChat" class="tab active" type="button" data-tab="chat">گفت‌وگو</button>
+          <button id="tabCustomize" class="tab" type="button" data-tab="customize">شخصی‌سازی</button>
+        </div>
+        <button id="closePanel" class="icon-button" type="button" aria-label="بستن">×</button>
+      </header>
+
+      <div id="chatPane" class="pane">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="با hacker حرف بزن…">
+          <button type="submit">ارسال</button>
+        </form>
+        <p id="aiHint" class="hint"></p>
+      </div>
+
+      <div id="customizePane" class="pane" hidden>
+        <form id="settingsForm" class="settings-form">
+          <label>اسم آواتار
+            <input name="name" type="text" maxlength="40">
+          </label>
+          <label>اسم تو
+            <input name="ownerName" type="text" maxlength="40">
+          </label>
+          <label>شخصیت
+            <select name="personality">
+              <option value="mysterious">مرموز و شاعرانه</option>
+              <option value="friendly">صمیمی و مهربان</option>
+              <option value="funny">شوخ‌طبع</option>
+              <option value="serious">جدی و دقیق</option>
+              <option value="mentor">منتور و راهنما</option>
+            </select>
+          </label>
+          <label>زبان
+            <select name="language">
+              <option value="fa">فارسی</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label>تم
+            <select name="theme">
+              <option value="abyss">اعماق آبی</option>
+              <option value="emerald">زمردی</option>
+              <option value="violet">بنفش</option>
+              <option value="crimson">قرمز تیره</option>
+              <option value="gold">طلایی</option>
+            </select>
+          </label>
+          <label>رنگ اصلی
+            <input name="accentColor" type="color">
+          </label>
+          <label>حالت
+            <select name="state">
+              <option value="idle">آرام</option>
+              <option value="working">در حال کار</option>
+              <option value="waking">بیدار شدن</option>
+              <option value="celebrate">جشن</option>
+              <option value="sleep">خواب</option>
+            </select>
+          </label>
+          <label>اندازه <output id="scaleOut"></output>
+            <input name="scale" type="range" min="0.45" max="1.8" step="0.05">
+          </label>
+          <label>شفافیت <output id="opacityOut"></output>
+            <input name="opacity" type="range" min="0.25" max="1" step="0.05">
+          </label>
+          <label>سرعت انیمیشن <output id="speedOut"></output>
+            <input name="animationSpeed" type="range" min="0.4" max="2.2" step="0.1">
+          </label>
+          <label class="wide">جمله‌های دلخواه (هر جمله در یک خط)
+            <textarea name="customQuotes" rows="3" placeholder="Monster، امروز قراره بترکونیم."></textarea>
+          </label>
+          <div class="checks wide">
+            <label><input name="alwaysOnTop" type="checkbox"> همیشه روی بقیه</label>
+            <label><input name="showBubble" type="checkbox"> حباب گفت‌وگو</label>
+            <label><input name="glow" type="checkbox"> هاله نورانی</label>
+            <label><input name="autoStart" type="checkbox"> اجرا با ویندوز</label>
+            <label><input name="clickThrough" type="checkbox"> عبور کلیک</label>
+          </div>
+          <div class="wide button-row">
+            <button id="chooseAvatar" type="button">انتخاب تصویر آواتار</button>
+            <button id="resetAvatar" type="button">آواتار اصلی</button>
+          </div>
+          <fieldset class="wide ai-box">
+            <legend>هوش مصنوعی (اختیاری)</legend>
+            <label><input name="aiEnabled" type="checkbox"> فعال‌کردن چت هوش مصنوعی</label>
+            <label>آدرس سرویس سازگار با OpenAI
+              <input name="aiBaseUrl" type="url" dir="ltr">
+            </label>
+            <label>مدل
+              <input name="aiModel" type="text" dir="ltr">
+            </label>
+            <label>کلید API
+              <input id="aiKey" type="password" dir="ltr" autocomplete="off" placeholder="sk-…">
+            </label>
+            <button id="saveAiKey" type="button">ذخیره امن کلید</button>
+            <p class="hint">کلید با رمزنگاری ویندوز روی همین دستگاه ذخیره می‌شود و داخل پروژه یا گیت‌هاب نمی‌رود. بدون کلید هم چت آفلاین کار می‌کند.</p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

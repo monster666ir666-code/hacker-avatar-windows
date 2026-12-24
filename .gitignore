@@ -1,0 +1,16 @@
+node_modules/
+release/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+settings.json
+ai-key.bin
+# Binary assets are generated from committed .b64 sources
+assets/*.png
+build/icon.png
+build/icon.ico
+docs/preview.png
