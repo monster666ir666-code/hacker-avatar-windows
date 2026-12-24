@@ -147,3 +147,8 @@ Ideas and pull requests are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Monster
+
+
+## Code signing
+
+See the [code signing policy](CODE_SIGNING.md).
