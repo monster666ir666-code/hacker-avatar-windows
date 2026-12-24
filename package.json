@@ -69,5 +69,5 @@
     "predist:win": "npm run prepare-assets",
     "prerelease:win": "npm run prepare-assets"
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
