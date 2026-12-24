@@ -208,6 +208,7 @@ for (const el of [avatarEl, $('#identity')]) {
   el.addEventListener('pointerup', endDrag);
   el.addEventListener('pointercancel', () => { drag = null; });
 }
+avatarEl.addEventListener('error', () => { avatarEl.src = '../../assets/icon.png'; });
 avatarEl.addEventListener('dblclick', () => openPanel('chat'));
 document.addEventListener('contextmenu', (event) => {
   event.preventDefault();

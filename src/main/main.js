@@ -387,16 +387,15 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     ...size,
     ...pos,
-    show: false,
+    show: true,
     frame: false,
     transparent: true,
-    backgroundColor: '#00000000',
     alwaysOnTop: settings.alwaysOnTop,
     resizable: false,
     maximizable: false,
     minimizable: false,
     fullscreenable: false,
-    skipTaskbar: true,
+    skipTaskbar: false,
     hasShadow: false,
     icon: path.join(ROOT, 'assets', 'icon.png'),
     webPreferences: {
@@ -407,11 +406,22 @@ function createWindow() {
     }
   });
 
-  mainWindow.loadFile(path.join(ROOT, 'src', 'renderer', 'index.html'));
-  mainWindow.once('ready-to-show', () => {
+  const revealWindow = () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
     applyWindowSettings();
+    if (settings.opacity < 0.85) {
+      settings = normalizeSettings({ ...settings, opacity: 1 });
+      persistSettings();
+      mainWindow.setOpacity(1);
+    }
     mainWindow.show();
-  });
+    mainWindow.moveTop();
+  };
+  mainWindow.loadFile(path.join(ROOT, 'src', 'renderer', 'index.html'));
+  mainWindow.once('ready-to-show', revealWindow);
+  mainWindow.webContents.once('did-finish-load', revealWindow);
+  // Never leave the companion running invisibly if a paint event is missed.
+  setTimeout(revealWindow, 1200);
   mainWindow.on('moved', saveWindowPosition);
   mainWindow.on('close', (event) => {
     if (!quitting) {
@@ -450,6 +460,13 @@ function registerIpc() {
     mainWindow.setPosition(next.x, next.y);
   });
 }
+
+// Older Intel GPUs (for example ProBook 4540s / HD 4000) can paint
+// transparent Electron windows as fully invisible. Software rendering is
+// more than fast enough for this avatar and is reliable on Windows 7-11.
+app.disableHardwareAcceleration();
+app.commandLine.appendSwitch('disable-gpu');
+app.commandLine.appendSwitch('disable-gpu-compositing');
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {

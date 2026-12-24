@@ -48,7 +48,7 @@ It starts as **hacker**, Monster's mysterious masked scholar — but everything 
 ## 📥 Download
 
 1. Open the repository's **Releases** page.
-2. Download `Hacker-Avatar-1.0.1-win7-x64-Setup.exe` for 64-bit Windows or `Hacker-Avatar-1.0.1-win7-ia32-Setup.exe` for 32-bit Windows 7/8. Portable builds are also available if you prefer no installation.
+2. Download `Hacker-Avatar-1.0.2-win7-x64-Setup.exe` for 64-bit Windows or `Hacker-Avatar-1.0.2-win7-ia32-Setup.exe` for 32-bit Windows 7/8. Portable builds are also available if you prefer no installation.
 3. Run it — hacker appears at the bottom-right of your desktop.
 
 > Windows SmartScreen may warn about unsigned open-source apps. Choose **More info → Run anyway** only if you downloaded the file from this repository's Releases.
@@ -103,7 +103,7 @@ Build the Windows installer and portable app:
 npm run dist:win
 ```
 
-Artifacts are written to `release/`. Pushing a version tag such as `v1.0.1` also triggers the GitHub Actions release workflow, which builds on Windows and attaches both `.exe` files to a GitHub Release.
+Artifacts are written to `release/`. Pushing a version tag such as `v1.0.2` also triggers the GitHub Actions release workflow, which builds on Windows and attaches both `.exe` files to a GitHub Release.
 
 ## 🗂️ Project structure
 
