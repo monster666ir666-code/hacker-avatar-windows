@@ -390,6 +390,7 @@ function createWindow() {
     show: true,
     frame: false,
     transparent: true,
+    backgroundColor: '#00000000',
     alwaysOnTop: settings.alwaysOnTop,
     resizable: false,
     maximizable: false,
@@ -402,7 +403,8 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true
+      sandbox: true,
+      backgroundThrottling: false
     }
   });
 
@@ -414,8 +416,13 @@ function createWindow() {
       persistSettings();
       mainWindow.setOpacity(1);
     }
+    mainWindow.setOpacity(1);
     mainWindow.show();
     mainWindow.moveTop();
+    mainWindow.webContents.invalidate();
+    const bounds = mainWindow.getBounds();
+    mainWindow.setBounds({ ...bounds, width: bounds.width + 1 });
+    mainWindow.setBounds(bounds);
   };
   mainWindow.loadFile(path.join(ROOT, 'src', 'renderer', 'index.html'));
   mainWindow.once('ready-to-show', revealWindow);
@@ -465,14 +472,19 @@ function registerIpc() {
 // range of Windows graphics hardware and drivers.
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('disable-gpu');
-app.commandLine.appendSwitch('disable-gpu-compositing');
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
   app.on('second-instance', () => {
-    if (mainWindow) { mainWindow.show(); mainWindow.focus(); }
+    if (mainWindow) {
+      mainWindow.setOpacity(1);
+      mainWindow.show();
+      mainWindow.moveTop();
+      mainWindow.webContents.invalidate();
+      mainWindow.focus();
+    }
   });
 
   app.whenReady().then(() => {

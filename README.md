@@ -50,7 +50,7 @@ It starts as **hacker**, a mysterious masked scholar — and every detail is you
 ## 📥 Download
 
 1. Open the repository's **Releases** page.
-2. Download `Hacker-Avatar-1.0.2-win7-x64-Setup.exe` for 64-bit Windows or `Hacker-Avatar-1.0.2-win7-ia32-Setup.exe` for 32-bit Windows 7/8. Portable builds are also available if you prefer no installation.
+2. Download `Hacker-Avatar-1.0.3-win7-x64-Setup.exe` for 64-bit Windows or `Hacker-Avatar-1.0.3-win7-ia32-Setup.exe` for 32-bit Windows 7/8. Portable builds are also available if you prefer no installation.
 3. Run it — hacker appears at the bottom-right of your desktop.
 
 > Free code signing provided by SignPath.io, certificate by SignPath Foundation (application submitted; signing will be enabled after approval).
@@ -107,7 +107,7 @@ Build the Windows installer and portable app:
 npm run dist:win
 ```
 
-Artifacts are written to `release/`. Pushing a version tag such as `v1.0.2` also triggers the GitHub Actions release workflow, which builds on Windows and attaches both `.exe` files to a GitHub Release.
+Artifacts are written to `release/`. Pushing a version tag such as `v1.0.3` also triggers the GitHub Actions release workflow, which builds on Windows and attaches both `.exe` files to a GitHub Release.
 
 ## 🗂️ Project structure
 

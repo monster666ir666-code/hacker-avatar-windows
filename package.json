@@ -18,7 +18,8 @@
       "oneClick": false,
       "perMachine": false,
       "shortcutName": "Hacker Avatar",
-      "artifactName": "Hacker-Avatar-${version}-win7-${arch}-Setup.${ext}"
+      "artifactName": "Hacker-Avatar-${version}-win7-${arch}-Setup.${ext}",
+      "include": "build/installer.nsh"
     },
     "productName": "Hacker Avatar",
     "win": {
@@ -76,5 +77,5 @@
     "predist:win": "npm run prepare-assets",
     "prerelease:win": "npm run prepare-assets"
   },
-  "version": "1.0.2"
+  "version": "1.0.3"
 }
